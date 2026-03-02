@@ -1,0 +1,36 @@
+services:
+    postgres:
+      image: postgres:16-alpine
+      container_name: devices-postgres
+      restart: unless-stopped
+      environment:
+        POSTGRES_DB: devicesdb
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+      ports:
+        - "5433:5432"
+      volumes:
+        - devices_pgdata:/var/lib/postgresql/data
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U postgres -d devicesdb"]
+        interval: 5s
+        timeout: 3s
+        retries: 20
+    
+    api:
+        build:
+          context: .
+          dockerfile: Dockerfile
+        container_name: devices-api
+        depends_on:
+          postgres:
+             condition: service_healthy
+        environment:
+          ASPNETCORE_ENVIRONMENT: Development
+          ConnectionStrings__DevicesDb: Host=postgres;Port=5432;Database=devicesdb;Username=postgres;Password=postgres
+        ports:
+          - "8080:8080"
+
+volumes:
+  devices_pgdata:
+  

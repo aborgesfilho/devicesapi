@@ -1,0 +1,37 @@
+# Build folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Rider
+.idea/
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Test results
+TestResults/
+
+# Docker
+docker-compose.override.yml
+*.dcproj
+
+# Environment files
+.env
+
+# Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+# Node (if ever added)
+node_modules/
